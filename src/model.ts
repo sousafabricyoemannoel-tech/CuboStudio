@@ -3,6 +3,7 @@ export interface Clip {
  id:string; name:string; kind:MediaKind; url:string;
  /** Stable key for the binary asset stored in IndexedDB. */ mediaId?:string;
  start:number; duration:number; sourceDuration:number;
+ /** Per-clip playback gain from 0 (silent) to 1 (full volume). */ volume?:number;
 }
 export interface StoredClip extends Omit<Clip,'url'> {}
 export function splitClip(clip:Clip,at:number):[Clip,Clip] {
