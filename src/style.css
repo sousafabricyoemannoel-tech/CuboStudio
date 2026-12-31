@@ -6,3 +6,5 @@
 
 .timeline-tools{display:flex;align-items:center;gap:7px}.timeline-tools label{font-size:8px;color:#95899f}.timeline-tools input{width:75px;accent-color:#b87bef}.timeline-content{min-width:400px;height:100%}.timeline-playhead{position:absolute;z-index:4;top:0;bottom:0;width:2px;background:#ff9a4a;pointer-events:none;box-shadow:0 0 7px #ff9a4a88}.timeline-playhead:before{content:'';position:absolute;top:0;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #ff9a4a}.timeline-ruler{position:relative}.lane-track{position:relative}
 @media(max-width:700px){.timeline-tools input{width:45px}.timeline-tools label{display:none}.timeline-head small{display:none}}
+
+.monitor .monitor-media{width:100%;height:100%;max-height:48vh;object-fit:contain;display:block}.monitor audio{display:none}
