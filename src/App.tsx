@@ -1,5 +1,5 @@
 import { useEffect,useMemo,useRef,useState } from 'react';
-import { Clapperboard,FolderOpen,Film,Music2,Image as ImageIcon,Play,Pause,Scissors,Trash2,Download,Save,Plus,CircleHelp,WifiOff } from 'lucide-react';
+import { FolderOpen,Film,Music2,Image as ImageIcon,Play,Pause,Scissors,Trash2,Download,Save,Plus,CircleHelp,WifiOff } from 'lucide-react';
 import type { Clip,MediaKind } from './model';
 import { splitClip } from './model';
 import { loadProject,saveProject,storeMedia,requestPersistentStorage } from './storage';
