@@ -13,7 +13,6 @@ export default function App(){
  const selectedClip=clips.find(c=>c.id===selected)??null;
  const total=Math.max(30,...clips.map(c=>c.start+c.duration));
  const active=useMemo(()=>clips.find(c=>time>=c.start&&time<c.start+c.duration&&c.kind==='video'),[clips,time]);
- const videos=clips.filter(c=>c.kind==='video'),images=clips.filter(c=>c.kind==='image');
  useEffect(()=>{let live=true;listProjects().then(async list=>{if(!live)return;setProjects(list);if(list[0]){const data=await loadProject(list[0].id);if(!live)return;setProjectId(list[0].id);setProjectName(list[0].name);setClips(data);}}).catch(()=>setStatus('Não foi possível abrir a biblioteca')).finally(()=>{if(live)setReady(true);});return()=>{live=false;};},[]);
  useEffect(()=>{void requestPersistentStorage();},[]);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setTime(v=>v+0.04),40);return()=>clearInterval(timer);},[playing]);
