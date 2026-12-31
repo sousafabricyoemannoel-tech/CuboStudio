@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {splitClip,cloneClipsAt,clipVolumeAt} from './model';
+import {splitClip,cloneClipsAt,clipVolumeAt,clipOpacityAt} from './model';
 const clip={id:'x',name:'sample.mp4',kind:'video' as const,url:'blob:x',start:2,duration:10,sourceDuration:10};
 describe('splitClip',()=>{
  it('splits at playhead and preserves total duration',()=>{
@@ -37,4 +37,11 @@ describe('clipVolumeAt',()=>{
  it('keeps legacy clips at their original volume',()=>{
   expect(clipVolumeAt({...audio,fadeIn:0,fadeOut:0},13)).toBeCloseTo(0.8);
  });
+});
+
+describe('clipOpacityAt',()=>{
+ const visual={...clip,visualFadeIn:2,visualFadeOut:4};
+ it('fades visuals in from black',()=>{expect(clipOpacityAt(visual,2)).toBe(0);expect(clipOpacityAt(visual,3)).toBeCloseTo(.5);expect(clipOpacityAt(visual,4)).toBe(1);});
+ it('fades visuals out to black',()=>{expect(clipOpacityAt(visual,10)).toBe(1);expect(clipOpacityAt(visual,12)).toBeCloseTo(.5);expect(clipOpacityAt(visual,14)).toBe(0);});
+ it('keeps legacy visuals fully opaque',()=>expect(clipOpacityAt(clip,7)).toBe(1));
 });
