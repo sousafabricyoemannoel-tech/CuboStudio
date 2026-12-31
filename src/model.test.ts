@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {splitClip,cloneClipsAt} from './model';
+import {splitClip,cloneClipsAt,clipVolumeAt} from './model';
 const clip={id:'x',name:'sample.mp4',kind:'video' as const,url:'blob:x',start:2,duration:10,sourceDuration:10};
 describe('splitClip',()=>{
  it('splits at playhead and preserves total duration',()=>{
@@ -20,4 +20,21 @@ describe('cloneClipsAt',()=>{
   expect(copies.map(c=>c.id)).toEqual(['copy-a','copy-b']);
  });
  it('returns an empty group for empty input',()=>expect(cloneClipsAt([],5,()=> 'unused')).toEqual([]));
+});
+
+describe('clipVolumeAt',()=>{
+ const audio={id:'a',name:'voice.wav',kind:'audio' as const,url:'blob:a',start:10,duration:8,sourceDuration:8,volume:0.8,fadeIn:2,fadeOut:4};
+ it('ramps up during fade-in and reaches the clip volume',()=>{
+  expect(clipVolumeAt(audio,10)).toBe(0);
+  expect(clipVolumeAt(audio,11)).toBeCloseTo(0.4);
+  expect(clipVolumeAt(audio,12)).toBeCloseTo(0.8);
+ });
+ it('ramps down during fade-out and is silent at the end',()=>{
+  expect(clipVolumeAt(audio,14)).toBeCloseTo(0.8);
+  expect(clipVolumeAt(audio,16)).toBeCloseTo(0.4);
+  expect(clipVolumeAt(audio,18)).toBe(0);
+ });
+ it('keeps legacy clips at their original volume',()=>{
+  expect(clipVolumeAt({...audio,fadeIn:0,fadeOut:0},13)).toBeCloseTo(0.8);
+ });
 });
