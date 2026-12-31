@@ -12,3 +12,9 @@ export function splitClip(clip:Clip,at:number):[Clip,Clip] {
   {...clip,id:crypto.randomUUID(),start:clip.start+cut,duration:clip.duration-cut}
  ];
 }
+/** Duplicate a group of clips at a timeline position, preserving their relative offsets. */
+export function cloneClipsAt(clips:Clip[],at:number,idFactory:()=>string=()=>crypto.randomUUID()):Clip[]{
+ if(!clips.length)return [];
+ const origin=Math.min(...clips.map(clip=>clip.start));
+ return clips.map(clip=>({...clip,id:idFactory(),start:Math.max(0,at)+(clip.start-origin)}));
+}
