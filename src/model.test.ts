@@ -42,6 +42,6 @@ describe('clipVolumeAt',()=>{
 describe('clipOpacityAt',()=>{
  const visual={...clip,visualFadeIn:2,visualFadeOut:4};
  it('fades visuals in from black',()=>{expect(clipOpacityAt(visual,2)).toBe(0);expect(clipOpacityAt(visual,3)).toBeCloseTo(.5);expect(clipOpacityAt(visual,4)).toBe(1);});
- it('fades visuals out to black',()=>{expect(clipOpacityAt(visual,10)).toBe(1);expect(clipOpacityAt(visual,12)).toBeCloseTo(.5);expect(clipOpacityAt(visual,14)).toBe(0);});
+ it('fades visuals out to black',()=>{expect(clipOpacityAt(visual,8)).toBe(1);expect(clipOpacityAt(visual,10)).toBeCloseTo(.5);expect(clipOpacityAt(visual,12)).toBe(0);});
  it('keeps legacy visuals fully opaque',()=>expect(clipOpacityAt(clip,7)).toBe(1));
 });
